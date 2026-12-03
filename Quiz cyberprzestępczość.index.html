@@ -1,0 +1,2201 @@
+```html
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberprzestępczość – Test Wiedzy (OSP Gniezno)</title>
+    <style>
+        /* Zmienne kolorystyczne - Motyw granatowo-szmaragdowy */
+        :root {
+            --bg-primary: #0a1118;
+            --bg-secondary: #111c28;
+            --bg-card: #162434;
+            --bg-hover: #1e3147;
+            --border-color: #263d57;
+            --text-primary: #f0f6fc;
+            --text-secondary: #94a3b8;
+            --accent-emerald: #10b981;
+            --accent-emerald-hover: #059669;
+            --accent-emerald-bg: rgba(16, 185, 129, 0.14);
+            --accent-cyan: #06b6d4;
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.14);
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.14);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-hover: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-emerald: #059669;
+            --accent-emerald-hover: #047857;
+            --accent-emerald-bg: rgba(5, 150, 105, 0.1);
+            --accent-cyan: #0284c7;
+            --danger: #dc2626;
+            --danger-bg: rgba(220, 38, 38, 0.1);
+            --warning: #d97706;
+            --warning-bg: rgba(217, 119, 6, 0.1);
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Nagłówek */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.9rem 1.25rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-text span {
+            font-size: 0.75rem;
+            color: var(--accent-emerald);
+            font-weight: 600;
+            display: block;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* Przyciski ogólne */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            user-select: none;
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-emerald);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--accent-emerald-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--bg-hover);
+            border-color: var(--accent-emerald);
+        }
+
+        .btn-icon {
+            padding: 0.55rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            border-color: var(--accent-emerald);
+            color: var(--accent-emerald);
+        }
+
+        /* Główny kontener */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem 3rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Ekran Startowy */
+        .start-container {
+            max-width: 760px;
+            margin: 1rem auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background-color: var(--accent-emerald-bg);
+            color: var(--accent-emerald);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .start-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        .start-desc {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .config-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .config-group label.group-title {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            margin-bottom: 0.65rem;
+        }
+
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 0.6rem;
+        }
+
+        .radio-card:hover {
+            border-color: var(--accent-emerald);
+        }
+
+        .radio-card.active {
+            border-color: var(--accent-emerald);
+            background-color: var(--accent-emerald-bg);
+        }
+
+        .radio-card input {
+            margin-top: 0.25rem;
+            accent-color: var(--accent-emerald);
+            width: 16px;
+            height: 16px;
+        }
+
+        .radio-card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .radio-card-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 0.15rem;
+        }
+
+        .auto-advance-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.75rem;
+        }
+
+        /* Widok Quizu */
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (min-width: 920px) {
+            .quiz-layout {
+                grid-template-columns: 1fr 310px;
+            }
+        }
+
+        /* Pasek postępu i statusu */
+        .status-bar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .progress-wrapper {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-primary);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-emerald), var(--accent-cyan));
+            width: 2%;
+            transition: width 0.3s ease;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-pill.warning {
+            color: var(--danger);
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        /* Karta pytania */
+        .question-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        @media (min-width: 640px) {
+            .question-card {
+                padding: 2rem;
+            }
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .q-number-badge {
+            background-color: var(--accent-emerald);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .q-orig-tag {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 1.5rem;
+            padding-left: 0.9rem;
+            border-left: 4px solid var(--accent-cyan);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.95rem 1.1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-secondary);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.96rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent-emerald);
+            background-color: var(--bg-hover);
+            transform: translateX(3px);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        /* Stany odpowiedzi */
+        .option-btn.correct {
+            border-color: var(--accent-emerald);
+            background-color: var(--accent-emerald-bg);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            color: #fff;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .option-btn.wrong .option-letter {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .option-btn.selected-exam {
+            border-color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.14);
+        }
+
+        .option-btn.selected-exam .option-letter {
+            background-color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        /* Wyjaśnienie */
+        .explanation-box {
+            margin-top: 1.25rem;
+            padding: 1rem 1.15rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-secondary);
+            border-left: 4px solid var(--accent-emerald);
+            font-size: 0.9rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .explanation-box.is-wrong {
+            border-left-color: var(--danger);
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Nawigacja pod pytaniem */
+        .card-footer {
+            margin-top: 1.75rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Panel boczny - Siatka 1-50 */
+        .nav-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.9rem;
+        }
+
+        .nav-panel-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 920px) {
+            .nav-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 6px;
+            }
+        }
+
+        .nav-cell {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .nav-cell:hover {
+            border-color: var(--accent-emerald);
+            color: var(--text-primary);
+        }
+
+        .nav-cell.current {
+            border: 2px solid var(--accent-cyan);
+            color: var(--text-primary);
+            transform: scale(1.06);
+        }
+
+        .nav-cell.answered-correct {
+            background-color: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            color: #fff;
+        }
+
+        .nav-cell.answered-wrong {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            color: #fff;
+        }
+
+        .nav-cell.answered-neutral {
+            background-color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            color: #fff;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        /* Ekran Podsumowania */
+        .summary-container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .summary-hero {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .score-circle {
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: conic-gradient(var(--accent-emerald) var(--pct, 0%), var(--bg-secondary) 0%);
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+        }
+
+        .score-value {
+            position: relative;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--accent-emerald);
+        }
+
+        .score-sub {
+            position: relative;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            max-width: 520px;
+            margin: 1.5rem auto;
+        }
+
+        .stat-box {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+        }
+
+        .stat-num {
+            font-size: 1.35rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-lbl {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .review-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .review-item {
+            padding: 1.1rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            margin-bottom: 0.85rem;
+        }
+
+        .review-q {
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            font-size: 0.96rem;
+        }
+
+        .review-ans {
+            font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .tag-wrong {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .tag-correct {
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        /* Modal potwierdzenia zakończenia */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.65rem;
+        }
+
+        /* Toast powiadomień */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent-emerald);
+            color: var(--text-primary);
+            padding: 0.75rem 1.1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            font-size: 0.88rem;
+            font-weight: 600;
+            z-index: 90;
+            animation: fadeIn 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>Cyberprzestępczość – Test Wiedzy</h1>
+                <span>OSP GNIEZNO • Baza 50 pytań</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button id="btn-home" class="btn btn-secondary hidden" title="Wróć do ekranu startowego">
+                Start
+            </button>
+            <button id="btn-theme" class="btn-icon" title="Przełącz motyw jasny/ciemny" aria-label="Przełącz motyw">
+                <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- 1. EKRAN STARTOWY -->
+    <section id="view-start" class="start-container">
+        <div class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            50 UNIKALNYCH PYTAŃ • OFICJALNY ZESTAW
+        </div>
+        <h2 class="start-title">Cyberprzestępczość – Test Wiedzy (OSP Gniezno)</h2>
+        <p class="start-desc">
+            Kompletny interaktywny sprawdzian wiedzy obejmujący zagadnienia prawne (Kodeks karny, ustawa o KSC, Konwencja Budapeszteńska), metody ataków (phishing, DDoS, skimming, grooming, cyberstalking) oraz procedury zabezpieczania dowodów cyfrowych.
+        </p>
+
+        <div class="config-grid">
+            <div class="config-group">
+                <label class="group-title">1. Tryb rozwiązywania</label>
+                <label class="radio-card active" id="card-mode-learn">
+                    <input type="radio" name="quizMode" value="learn" checked>
+                    <div>
+                        <span class="radio-card-title">Tryb Nauki (natychmiastowy wynik)</span>
+                        <span class="radio-card-sub">Od razu widzisz poprawną odpowiedź, kolorowe podświetlenie oraz uzasadnienie prawno-techniczne.</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-mode-exam">
+                    <input type="radio" name="quizMode" value="exam">
+                    <div>
+                        <span class="radio-card-title">Egzamin na czas (45 minut)</span>
+                        <span class="radio-card-sub">Symulacja prawdziwego testu. Wynik i lista błędów pojawiają się dopiero po zakończeniu całego testu.</span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="config-group">
+                <label class="group-title">2. Kolejność pytań</label>
+                <label class="radio-card active" id="card-order-orig">
+                    <input type="radio" name="quizOrder" value="original" checked>
+                    <div>
+                        <span class="radio-card-title">Kolejność oryginalna (1–50)</span>
+                        <span class="radio-card-sub">Pytania ułożone dokładnie według numeracji ze slajdów prezentacji OSP Gniezno.</span>
+                    </div>
+                </label>
+                <label class="radio-card" id="card-order-rand">
+                    <input type="radio" name="quizOrder" value="random">
+                    <div>
+                        <span class="radio-card-title">Losowa kolejność</span>
+                        <span class="radio-card-sub">Wszystkie 50 pytań w przetasowanej kolejności dla skuteczniejszego utrwalenia wiedzy.</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <div class="auto-advance-row">
+            <div>
+                <strong style="font-size: 0.92rem; display: block;">Automatyczne przejście do następnego pytania</strong>
+                <span style="font-size: 0.8rem; color: var(--text-secondary);">Przechodzi dalej po 1,4 s od zaznaczenia odpowiedzi (w trybie nauki przy poprawnej odpowiedzi)</span>
+            </div>
+            <input type="checkbox" id="chk-auto-next" style="width: 18px; height: 18px; accent-color: var(--accent-emerald); cursor: pointer;">
+        </div>
+
+        <button id="btn-start-quiz" class="btn btn-primary" style="width: 100%; padding: 0.95rem; font-size: 1rem;">
+            Rozpocznij Test Wiedzy (50 pytań)
+        </button>
+    </section>
+
+    <!-- 2. WIDOK QUIZU -->
+    <section id="view-quiz" class="hidden">
+        <div class="status-bar">
+            <div class="progress-wrapper">
+                <div class="progress-meta">
+                    <span id="progress-label">Pytanie 1 z 50</span>
+                    <span id="answered-label">Udzielono odpowiedzi: 0 / 50</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <div id="timer-display" class="timer-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span id="timer-text">00:00</span>
+                </div>
+                <button id="btn-finish-early" class="btn btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+                    Zakończ test
+                </button>
+            </div>
+        </div>
+
+        <div class="quiz-layout">
+            <!-- Lewa kolumna: Karta pytania -->
+            <div class="question-card">
+                <div class="question-header">
+                    <span id="q-badge" class="q-number-badge">Pytanie 1 / 50</span>
+                    <span id="q-orig-num" class="q-orig-tag">Nr ze slajdu: #1</span>
+                </div>
+
+                <div id="question-text" class="question-text">
+                    Treść pytania...
+                </div>
+
+                <div id="options-list" class="options-list">
+                    <!-- Opcje A, B, C, D generowane dynamicznie -->
+                </div>
+
+                <div id="explanation-box" class="explanation-box hidden">
+                    <div id="explanation-title" class="explanation-title"></div>
+                    <div id="explanation-text"></div>
+                </div>
+
+                <div class="card-footer">
+                    <button id="btn-prev" class="btn btn-secondary">
+                        ← Poprzednie
+                    </button>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button id="btn-skip" class="btn btn-secondary">
+                            Pomiń
+                        </button>
+                        <button id="btn-next" class="btn btn-primary">
+                            Następne →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prawa kolumna: Siatka nawigacji 1-50 -->
+            <aside class="nav-panel">
+                <div class="nav-panel-header">
+                    <span class="nav-panel-title">Nawigacja (1–50)</span>
+                    <span id="score-mini" style="font-size: 0.8rem; font-weight: 700; color: var(--accent-emerald);">0 pkt</span>
+                </div>
+                <div id="nav-grid" class="nav-grid">
+                    <!-- Komórki 1-50 -->
+                </div>
+                <div class="legend" id="nav-legend">
+                    <div class="legend-item"><span class="legend-dot" style="background: var(--accent-emerald);"></span> Poprawna</div>
+                    <div class="legend-item"><span class="legend-dot" style="background: var(--danger);"></span> Błędna</div>
+                    <div class="legend-item"><span class="legend-dot" style="border: 2px solid var(--accent-cyan);"></span> Bieżące</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- 3. EKRAN PODSUMOWANIA -->
+    <section id="view-summary" class="summary-container hidden">
+        <div class="summary-hero">
+            <div class="badge" id="summary-badge">WYNIK KOŃCOWY</div>
+            <div class="score-circle" id="score-circle" style="--pct: 0%;">
+                <span class="score-value" id="summary-percent">0%</span>
+                <span class="score-sub" id="summary-points">0 / 50 pkt</span>
+            </div>
+            <h2 id="summary-verdict" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem;">Podsumowanie testu</h2>
+            <p id="summary-subtitle" style="color: var(--text-secondary); font-size: 0.95rem;"></p>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-correct" style="color: var(--accent-emerald);">0</span>
+                    <span class="stat-lbl">Poprawne</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-wrong" style="color: var(--danger);">0</span>
+                    <span class="stat-lbl">Błędne</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num" id="stat-skipped" style="color: var(--warning);">0</span>
+                    <span class="stat-lbl">Pominięte</span>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                <button id="btn-retry-wrong" class="btn btn-primary hidden">
+                    Powtórz tylko błędne / pominięte
+                </button>
+                <button id="btn-restart-all" class="btn btn-secondary">
+                    Rozwiąż cały quiz ponownie
+                </button>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <div class="review-header">
+                <h3 style="font-size: 1.1rem; font-weight: 700;">Przegląd pytań wymagających powtórki</h3>
+                <span id="review-count-badge" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;"></span>
+            </div>
+            <div id="review-list"></div>
+        </div>
+    </section>
+</main>
+
+<!-- Modal potwierdzenia -->
+<div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-title">Zakończyć test teraz?</div>
+        <div class="modal-body" id="modal-body-text">
+            Czy na pewno chcesz zakończyć test i przejść do podsumowania wyników?
+        </div>
+        <div class="modal-actions">
+            <button id="btn-modal-cancel" class="btn btn-secondary">Wróć do pytań</button>
+            <button id="btn-modal-confirm" class="btn btn-primary">Zakończ i zobacz wynik</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * Baza 50 unikalnych pytań: "Cyberprzestępczość – Test Wiedzy (OSP Gniezno)"
+     * Każde pytanie zawiera: id, q (treść), options (A, B, C, D), correct (indeks 0-3), explanation (uzasadnienie).
+     */
+    const QUESTIONS_DB = [
+        {
+            id: 1,
+            q: "1. Cyberprzestrzeń zgodnie z definicją to:",
+            options: [
+                "Infrastruktura krytyczna operatorów telekomunikacyjnych.",
+                "Wyłącznie publiczna sieć Internet.",
+                "Przestrzeń przetwarzania i wymiany informacji tworzona przez systemy teleinformatyczne (wraz z powiązanymi z nimi relacjami).",
+                "Zamknięta sieć policyjna służąca do przesyłu danych niejawnych."
+            ],
+            correct: 2,
+            explanation: "Zgodnie z definicją ustawową cyberprzestrzeń to przestrzeń przetwarzania i wymiany informacji tworzona przez systemy teleinformatyczne wraz z powiązanymi z nimi relacjami."
+        },
+        {
+            id: 2,
+            q: "2. Cyberbezpieczeństwo w rozumieniu ustawy o KSC oznacza:",
+            options: [
+                "Odporność systemów informacyjnych na działania naruszające poufność, integralność, dostępność i autentyczność.",
+                "Fizyczną ochronę serwerowni przed dostępem osób niepowołanych.",
+                "Proces wykrywania i neutralizacji sprawców ataków hakerskich.",
+                "Stosowanie certyfikowanych urządzeń szyfrujących w administracji."
+            ],
+            correct: 0,
+            explanation: "Ustawa o Krajowym Systemie Cyberbezpieczeństwa definiuje cyberbezpieczeństwo jako odporność systemów informacyjnych na działania naruszające poufność, integralność, dostępność i autentyczność przetwarzanych danych."
+        },
+        {
+            id: 3,
+            q: "3. Cyberprzestępstwo to czyn, w którym:",
+            options: [
+                "Do naruszenia doszło wyłącznie za pośrednictwem mediów społecznościowych.",
+                "System teleinformatyczny jest celem ataku lub narzędziem służącym do popełnienia czynu.",
+                "Sprawca ukrył swój adres IP podczas logowania do sieci publicznej.",
+                "Doszło do złamania regulaminu świadczenia usług drogą elektroniczną."
+            ],
+            correct: 1,
+            explanation: "Cyberprzestępczość obejmuje czyny zabronione, w których system komputerowy lub sieć stanowi cel ataku (np. hacking) albo narzędzie do jego popełnienia (np. oszustwo internetowe)."
+        },
+        {
+            id: 4,
+            q: "4. Technika phishingu polega przede wszystkim na:",
+            options: [
+                "Masowym przeciążaniu serwerów w celu ich zablokowania.",
+                "Przełamywaniu zabezpieczeń baz danych metodą Brute-Force.",
+                "Trwałym niszczeniu struktury plików na dyskach twardych.",
+                "Podszywaniu się pod inną osobę lub instytucję w celu wyłudzenia poufnych informacji."
+            ],
+            correct: 3,
+            explanation: "Phishing to metoda oszustwa polegająca na podszywaniu się pod zaufane podmioty (banki, urzędy, firmy kurierskie) w celu nakłonienia ofiary do podania haseł, danych kart czy kodów autoryzacyjnych."
+        },
+        {
+            id: 5,
+            q: "5. Spam w ujęciu karnym definiujemy jako:",
+            options: [
+                "Masowe przesyłanie niezamówionych informacji handlowych lub elektronicznych.",
+                "Rozsyłanie wirusów komputerowych w formie załączników PDF.",
+                "Wykorzystanie Internetu do uporczywego nękania innej osoby.",
+                "Każdą treść reklamową pojawiającą się na stronach internetowych."
+            ],
+            correct: 0,
+            explanation: "Spam to masowe wysyłanie niezamówionych wiadomości drogą elektroniczną bez uprzedniej zgody odbiorcy."
+        },
+        {
+            id: 6,
+            q: "6. Kradzież tożsamości w sieci to przede wszystkim:",
+            options: [
+                "Fizyczny zabór dokumentów tożsamości innej osoby.",
+                "Uzyskanie dostępu do skrzynki e-mail bez zmiany hasła.",
+                "Bezprawne wykorzystanie cudzych danych osobowych (np. w celu wyrządzenia szkody).",
+                "Usunięcie konta użytkownika w serwisie społecznościowym."
+            ],
+            correct: 2,
+            explanation: "Art. 190a § 2 KK penalizuje podszywanie się pod inną osobę i wykorzystywanie jej wizerunku lub innych danych osobowych w celu wyrządzenia jej szkody majątkowej lub osobistej."
+        },
+        {
+            id: 7,
+            q: "7. Znamiona hackingu (w znaczeniu prawnokarnym) wyczerpuje:",
+            options: [
+                "Przeprowadzanie testów penetracyjnych na zlecenie firmy.",
+                "Nieuprawnione uzyskanie dostępu do całości lub części systemu informatycznego.",
+                "Analiza ogólnodostępnych danych w ramach tzw. OSINT.",
+                "Konfiguracja zapór sieciowych w celu ochrony danych."
+            ],
+            correct: 1,
+            explanation: "Hacking w ujęciu art. 267 § 1 KK to bezprawne uzyskanie dostępu do informacji nieprzeznaczonej dla sprawcy poprzez przełamanie lub ominięcie zabezpieczeń systemu."
+        },
+        {
+            id: 8,
+            q: "8. Przestępstwo groomingu oznacza:",
+            options: [
+                "Przejmowanie kontroli nad cudzym profilem w social mediach.",
+                "Podjęcie działań zmierzających do nawiązania kontaktu z małoletnim w celu jego wykorzystania.",
+                "Szantażowanie ofiary w celu uzyskania korzyści majątkowej.",
+                "Publiczne znieważanie osób ze względu na ich wiek."
+            ],
+            correct: 1,
+            explanation: "Grooming (art. 200a KK) to uwodzenie małoletniego poniżej 15 roku życia za pośrednictwem systemu teleinformatycznego w celu jego wykorzystania seksualnego."
+        },
+        {
+            id: 9,
+            q: "9. Cyberstalking cechuje się:",
+            options: [
+                "Jednorazową, ale dotkliwą zniewagą w komentarzach.",
+                "Uporczywym nękaniem ofiary z wykorzystaniem środków komunikacji elektronicznej.",
+                "Wyłącznie kradzieżą danych wrażliwych ofiary.",
+                "Nieuprawnionym przejęciem konta bankowego."
+            ],
+            correct: 1,
+            explanation: "Cyberstalking (art. 190a § 1 KK) polega na uporczywym nękaniu innej osoby za pomocą Internetu lub telefonu, wzbudzającym u niej poczucie zagrożenia lub istotnie naruszającym jej prywatność."
+        },
+        {
+            id: 10,
+            q: "10. Skimming polega na:",
+            options: [
+                "Nielegalnym kopiowaniu zawartości paska magnetycznego lub chipu karty płatniczej.",
+                "Podszywaniu się pod oficjalne witryny bankowości elektronicznej.",
+                "Wyłudzaniu kodów BLIK przez komunikatory.",
+                "Atakach typu DDoS na infrastrukturę bankową."
+            ],
+            correct: 0,
+            explanation: "Skimming to przestępstwo polegające na bezprawnym skopiowaniu danych z paska magnetycznego karty płatniczej (np. za pomocą nakładek na bankomaty) w celu stworzenia jej duplikatu."
+        },
+        {
+            id: 11,
+            q: "11. Art. 267 Kodeksu karnego określa odpowiedzialność za:",
+            options: [
+                "Oszustwa dokonywane w systemach informatycznych.",
+                "Uporczywe nękanie z wykorzystaniem sieci.",
+                "Bezprawne uzyskanie dostępu do informacji dla sprawcy nieprzeznaczonej.",
+                "Wykorzystanie cudzego wizerunku w celu wyrządzenia szkody."
+            ],
+            correct: 2,
+            explanation: "Art. 267 § 1 KK przewiduje karę dla każdego, kto bez uprawnienia uzyskuje dostęp do informacji dla niego nieprzeznaczonej, otwierając zamknięte pismo lub podłączając się do sieci telekomunikacyjnej."
+        },
+        {
+            id: 12,
+            q: "12. Oszustwo komputerowe (art. 287 KK) polega na:",
+            options: [
+                "Kradzieży z włamaniem do fizycznego sejfu z danymi.",
+                "Wpływaniu na automatyczne przetwarzanie danych w celu osiągnięcia korzyści.",
+                "Publicznym pomawianiu innej osoby w sieci.",
+                "Fizycznym niszczeniu serwerów instytucji publicznych."
+            ],
+            correct: 1,
+            explanation: "Art. 287 § 1 KK penalizuje wpływanie bez upoważnienia na automatyczne przetwarzanie, gromadzenie lub przekazywanie danych informatycznych w celu osiągnięcia korzyści majątkowej lub wyrządzenia szkody."
+        },
+        {
+            id: 13,
+            q: "13. Konwencja Rady Europy o cyberprzestępczości została przyjęta w Budapeszcie:",
+            options: [
+                "1 września 1999 r.",
+                "12 stycznia 2015 r.",
+                "15 maja 2008 r.",
+                "23 listopada 2001 r."
+            ],
+            correct: 3,
+            explanation: "Konwencja Rady Europy o cyberprzestępczości (tzw. Konwencja Budapeszteńska) została otwarta do podpisu 23 listopada 2001 r. w Budapeszcie."
+        },
+        {
+            id: 14,
+            q: "14. Głównym celem Konwencji Budapeszteńskiej jest:",
+            options: [
+                "Wprowadzenie globalnej cenzury treści szkodliwych.",
+                "Ujednolicenie przepisów karnych oraz zacieśnienie współpracy międzynarodowej.",
+                "Ograniczenie dostępu do szyfrowanej komunikacji.",
+                "Wyłącznie ochrona praw autorskich w Internecie."
+            ],
+            correct: 1,
+            explanation: "Konwencja Budapeszteńska stanowi pierwszy międzynarodowy traktat mający na celu harmonizację prawa karnego państw-stron oraz usprawnienie współpracy w zwalczaniu cyberprzestępczości."
+        },
+        {
+            id: 15,
+            q: "15. Dowody w sprawach cyberprzestępstw najczęściej mają postać:",
+            options: [
+                "Wyłącznie zeznań bezpośrednich świadków.",
+                "Zabezpieczonych danych cyfrowych (np. logi, metadane, zrzuty pamięci).",
+                "Notatki służbowej funkcjonariusza z rozmowy telefonicznej.",
+                "Tradycyjnej dokumentacji papierowej z banku."
+            ],
+            correct: 1,
+            explanation: "W postępowaniach dotyczących cyberprzestępczości kluczowym materiałem dowodowym są ślady cyfrowe, takie jak logi serwerowe, metadane plików, zapisy ruchu sieciowego i obrazy binarnych nośników."
+        },
+        {
+            id: 16,
+            q: "16. Organem uprawnionym do prowadzenia czynności wykrywczych w sprawach cyber jest:",
+            options: [
+                "Zespół CSIRT poziomu krajowego.",
+                "Policja.",
+                "Operator telekomunikacyjny (w ramach retencji).",
+                "Sąd powszechny na etapie postępowania sprawdzającego."
+            ],
+            correct: 1,
+            explanation: "Policja (w tym wyspecjalizowane komórki, takie jak Centralne Biuro Zwalczania Cyberprzestępczości) jest ustawowo uprawniona do prowadzenia czynności operacyjno-rozpoznawczych i wykrywczych."
+        },
+        {
+            id: 17,
+            q: "17. Incydent cyberbezpieczeństwa (według KSC) to zdarzenie, które:",
+            options: [
+                "Jest rutynową aktualizacją oprogramowania układowego.",
+                "Polega na planowym teście penetracyjnym infrastruktury.",
+                "Negatywnie wpływa lub może wpłynąć na bezpieczeństwo systemu informacyjnego.",
+                "Dotyczy wyłącznie awarii mechanicznej sprzętu komputerowego."
+            ],
+            correct: 2,
+            explanation: "Zgodnie z ustawą o KSC incydent to zdarzenie, które ma lub może mieć niekorzystny wpływ na cyberbezpieczeństwo."
+        },
+        {
+            id: 18,
+            q: "18. Podmioty w systemie KSC są prawnie zobowiązane do:",
+            options: [
+                "Samodzielnego ścigania sprawców ataków.",
+                "Karnego dyscyplinowania swoich użytkowników.",
+                "Zgłaszania incydentów cyberbezpieczeństwa do odpowiednich organów.",
+                "Prowadzenia dochodzeń prokuratorskich na terenie firmy."
+            ],
+            correct: 2,
+            explanation: "Operatorzy usług kluczowych, dostawcy usług cyfrowych oraz podmioty publiczne mają ustawowy obowiązek zgłaszania incydentów do właściwego zespołu CSIRT (MON, NASK lub GOV)."
+        },
+        {
+            id: 19,
+            q: "19. Zastosowanie przepisów prawa karnego w cyberprzestrzeni oznacza, że:",
+            options: [
+                "Czyny te mają zawsze charakter tylko administracyjny.",
+                "Czyn popełniony w sieci podlega odpowiedzialności karnej na zasadach ogólnych.",
+                "Za każdy czyn w Internecie odpowiada wyłącznie administrator serwisu.",
+                "Czyny te nie podlegają karze ze względu na brak granic państwowych."
+            ],
+            correct: 1,
+            explanation: "Środowisko cyfrowe nie wyłącza odpowiedzialności karnej – sprawca czynu zabronionego popełnionego w Internecie odpowiada na zasadach określonych w Kodeksie karnym."
+        },
+        {
+            id: 20,
+            q: "20. Phishing w praktyce może być wymierzony w:",
+            options: [
+                "Wyłącznie instytucje bankowe i finansowe.",
+                "Tylko duże korporacje międzynarodowe.",
+                "Jedynie prywatne skrzynki e-mail osób fizycznych.",
+                "Zarówno dane osobowe, jak i poświadczenia dostępu użytkowników."
+            ],
+            correct: 3,
+            explanation: "Ataki phishingowe mają uniwersalny charakter i mogą służyć wyłudzeniu zarówno danych osobowych (PESEL, adres), jak i loginów, haseł czy kodów uwierzytelniających."
+        },
+        {
+            id: 21,
+            q: "21. Jaką funkcję najczęściej pełni spam w działaniach przestępczych?",
+            options: [
+                "Służy jako kanał rozpowszechniania treści phishingowych i złośliwych linków.",
+                "Umożliwia legalną komunikację między urzędami.",
+                "Jest wykorzystywany do archiwizacji danych w chmurze.",
+                "Służy do przeprowadzania testów obciążeniowych łączy."
+            ],
+            correct: 0,
+            explanation: "Masowa wysyłka wiadomości (spam) jest podstawowym mechanizmem dystrybucji fałszywych linków phishingowych oraz załączników zawierających złośliwe oprogramowanie (malware)."
+        },
+        {
+            id: 22,
+            q: "22. Cechą konstytutywną cyberstalkingu jest:",
+            options: [
+                "Fakt, że musi on dotyczyć wyłącznie osób niepełnoletnich.",
+                "Uporczywy charakter podejmowanych działań nękających.",
+                "To, że jest kwalifikowany jedynie jako wykroczenie.",
+                "Wykorzystanie do ataku wyłącznie jednej platformy społecznościowej."
+            ],
+            correct: 1,
+            explanation: "Kluczowym znamieniem przestępstwa z art. 190a § 1 KK jest uporczywość, czyli powtarzalność i długotrwałość działań sprawcy wbrew woli pokrzywdzonego."
+        },
+        {
+            id: 23,
+            q: "23. Grooming jest przestępstwem, w którym pokrzywdzonym jest:",
+            options: [
+                "Przedsiębiorca narażony na straty wizerunkowe.",
+                "Funkcjonariusz publiczny na służbie.",
+                "Osoba małoletnia (dziecko).",
+                "Instytucja państwowa o znaczeniu strategicznym."
+            ],
+            correct: 2,
+            explanation: "Przedmiotem ochrony w przypadku przestępstwa groomingu (art. 200a KK) jest wolność seksualna i prawidłowy rozwój osoby małoletniej (poniżej 15. roku życia)."
+        },
+        {
+            id: 24,
+            q: "24. Kiedy hacking podlega ściganiu karnemu?",
+            options: [
+                "Tylko jeśli naruszony został regulamin serwisu internetowego.",
+                "Jedynie w przypadku, gdy sprawca nie działał anonimowo.",
+                "Zawsze, gdy nastąpi nieuprawniony dostęp do systemu lub jego części.",
+                "Tylko wtedy, gdy system był profesjonalnie zabezpieczony."
+            ],
+            correct: 2,
+            explanation: "Każde bezprawne uzyskanie dostępu do całości lub części systemu informatycznego wypełnia znamiona przestępstwa i podlega ściganiu karnemu (na wniosek pokrzywdzonego)."
+        },
+        {
+            id: 25,
+            q: "25. Zabezpieczenie dowodu cyfrowego przez Policję wymaga:",
+            options: [
+                "Wykonania jedynie czarno-białego wydruku strony.",
+                "Natychmiastowej publikacji danych w celach ostrzegawczych.",
+                "Zachowania integralności danych i pełnego łańcucha dowodowego.",
+                "Dokonania pełnej anonimizacji wszystkich adresów IP."
+            ],
+            correct: 2,
+            explanation: "Aby dowód cyfrowy był pełnowartościowy przed sądem, konieczne jest zachowanie jego integralności (np. sumy kontrolne hash) oraz udokumentowanie łańcucha dowodowego (Chain of Custody)."
+        },
+        {
+            id: 26,
+            q: "26. O kwalifikacji prawnej czynu w sieci decyduje przede wszystkim:",
+            options: [
+                "Fizyczna lokalizacja serwera, na którym są dane.",
+                "Wypełnienie ustawowych znamion czynu zabronionego.",
+                "Treść regulaminu portalu, na którym doszło do zdarzenia.",
+                "Swobodna ocena administratora danej sieci."
+            ],
+            correct: 1,
+            explanation: "Podstawą odpowiedzialności karnej i kwalifikacji czynu jest zawsze realizacja przez sprawcę ustawowych znamion określonych w przepisach prawa karnego."
+        },
+        {
+            id: 27,
+            q: "27. Miejsce popełnienia cyberprzestępstwa:",
+            options: [
+                "Ogranicza się tylko do terytorium Rzeczypospolitej Polskiej.",
+                "Musi znajdować się w obrębie Unii Europejskiej.",
+                "Może znajdować się w dowolnym miejscu na świecie (brak granic fizycznych).",
+                "Jest zawsze tożsame z siedzibą dostawcy Internetu."
+            ],
+            correct: 2,
+            explanation: "Cyberprzestrzeń ma charakter transgraniczny – sprawca może działać z dowolnego miejsca na świecie, oddziałując na systemy znajdujące się w innym państwie."
+        },
+        {
+            id: 28,
+            q: "28. Pozorna anonimowość sprawcy w Internecie:",
+            options: [
+                "Całkowicie uniemożliwia jego wykrycie i ukaranie.",
+                "Utrudnia proces wykrywczy, ale nie wyklucza ścigania karnego.",
+                "Powoduje, że czyn staje się legalny w świetle prawa.",
+                "Wyłącza winę sprawcy w procesie karnym."
+            ],
+            correct: 1,
+            explanation: "Stosowanie VPN, sieci Tor czy fałszywych kont utrudnia identyfikację sprawcy, lecz dzięki analizie śladów cyfrowych i współpracy międzynarodowej organy ścigania skutecznie ustalają tożsamość sprawców."
+        },
+        {
+            id: 29,
+            q: "29. Najczęstszą przyczyną utraty wartości dowodowej śladów cyfrowych jest:",
+            options: [
+                "Brak stałego połączenia nośnika z siecią.",
+                "Proces ich archiwizacji w chmurze obliczeniowej.",
+                "Nieprawidłowe zabezpieczenie techniczne materiału dowodowego.",
+                "Zbyt szybka anonimizacja danych przez organy ścigania."
+            ],
+            correct: 2,
+            explanation: "Błędy podczas oględzin lub zabezpieczania nośników (np. praca na oryginalnym dysku bez blokady zapisu) mogą zmienić metadane i podważyć wiarygodność dowodu w sądzie."
+        },
+        {
+            id: 30,
+            q: "30. Skuteczna walka z cyberprzestępczością opiera się na:",
+            options: [
+                "Stosowaniu wyłącznie uproszczonych procedur krajowych.",
+                "Decentralizacji działań Policji na poziomie lokalnym.",
+                "Wydawaniu decyzji administracyjnych przez dostawców.",
+                "Szerokiej współpracy międzynarodowej i wymianie informacji."
+            ],
+            correct: 3,
+            explanation: "Ze względu na globalny charakter sieci i rozproszenie serwerów w różnych jurysdykcjach kluczowa jest szybka międzynarodowa wymiana informacji i pomoc prawna."
+        },
+        {
+            id: 31,
+            q: "31. Socjotechnika w phishingu polega głównie na wykorzystaniu:",
+            options: [
+                "Zaawansowanych algorytmów deszyfrujących.",
+                "Zaufania, niewiedzy lub pośpiechu odbiorcy.",
+                "Luk w fizycznych zabezpieczeniach serwerowni.",
+                "Kopii zapasowych tworzonych przez użytkowników."
+            ],
+            correct: 1,
+            explanation: "Inżynieria społeczna (socjotechnika) manipuluje emocjami ofiary – wywołuje presję czasu, strach przed blokadą konta lub wykorzystuje zaufanie do znanych marek."
+        },
+        {
+            id: 32,
+            q: "32. W kampaniach phishingowych spam jest wykorzystywany do:",
+            options: [
+                "Nawiązywania trwałych relacji w procesie groomingu.",
+                "Ukrywania śladów hackingu w systemach wewnętrznych.",
+                "Masowego dostarczania szkodliwych linków do potencjalnych ofiar.",
+                "Prowadzenia uporczywego nękania konkretnej osoby."
+            ],
+            correct: 2,
+            explanation: "Przestępcy wysyłają tysiące wiadomości e-mail lub SMS (smishing), licząc, że część odbiorców kliknie w złośliwy odnośnik prowadzący do fałszywej strony logowania."
+        },
+        {
+            id: 33,
+            q: "33. Działania w ramach cyberstalkingu mogą obejmować:",
+            options: [
+                "Tylko jednorazowe przesłanie wiadomości z groźbą.",
+                "Wyłącznie publiczne zniewagi w komentarzach.",
+                "Każde działanie, które nie narusza dóbr osobistych.",
+                "Długotrwałe i powtarzalne nękanie ofiary online."
+            ],
+            correct: 3,
+            explanation: "Cyberstalking przybiera formę ciągłego zasypywania wiadomościami, śledzenia aktywności w sieci, publikowania niechcianych treści czy zakładania fałszywych kont."
+        },
+        {
+            id: 34,
+            q: "34. Pierwszym etapem groomingu jest zazwyczaj:",
+            options: [
+                "Szantażowanie ofiary ujawnieniem jej danych.",
+                "Nawiązywanie relacji i zdobywanie zaufania małoletniego.",
+                "Nielegalne włamanie na urządzenie dziecka.",
+                "Kierowanie pod adresem ofiary gróźb karalnych."
+            ],
+            correct: 1,
+            explanation: "Sprawca groomingu najpierw buduje więź emocjonalną, okazuje zrozumienie i zdobywa zaufanie dziecka, aby stopniowo przejść do treści o charakterze seksualnym."
+        },
+        {
+            id: 35,
+            q: "35. Skutkiem udanego ataku typu hacking może być:",
+            options: [
+                "Jedynie przejściowa awaria techniczna sprzętu.",
+                "Tylko i wyłącznie pogorszenie wizerunku firmy.",
+                "Naruszenie poufności i tajemnicy chronionych informacji.",
+                "Wyłącznie nałożenie mandatu administracyjnego."
+            ],
+            correct: 2,
+            explanation: "Nieuprawniony dostęp do systemu informatycznego bezpośrednio godzi w poufność danych, umożliwiając ich kradzież, ujawnienie lub dalsze wykorzystanie przestępcze."
+        },
+        {
+            id: 36,
+            q: "36. Wykrycie sprawcy kradzieży tożsamości wymaga:",
+            options: [
+                "Szczegółowej analizy śladów i danych cyfrowych.",
+                "Opierania się wyłącznie na regulaminach portali.",
+                "Czekania na oficjalne zgłoszenie od administratora.",
+                "Stałego monitorowania całego ruchu w Internecie."
+            ],
+            correct: 0,
+            explanation: "Ustalenie sprawcy podszywającego się pod inną osobę wymaga zabezpieczenia i korelacji danych telekomunikacyjnych, adresów IP, logowań oraz śladów finansowych."
+        },
+        {
+            id: 37,
+            q: "37. Dokumentowanie cyberprzestępstw opiera się na:",
+            options: [
+                "Sporządzaniu wyłącznie notatek urzędowych.",
+                "Gromadzeniu i zabezpieczaniu dowodów w formie cyfrowej.",
+                "Wydawaniu corocznych raportów statystycznych.",
+                "Podejmowaniu decyzji o charakterze administracyjnym."
+            ],
+            correct: 1,
+            explanation: "Procesowe dokumentowanie czynów w sieci polega na prawidłowym utrwalaniu i zabezpieczaniu elektronicznego materiału dowodowego (kopie binarne, zrzuty ekranu z metadanymi, logi)."
+        },
+        {
+            id: 38,
+            q: "38. Polskie prawo karne ma zastosowanie do czynu w sieci, gdy:",
+            options: [
+                "Czyn ten nie podlega żadnej innej jurysdykcji.",
+                "Przestępstwo ma charakter wyłącznie międzynarodowy.",
+                "Sprawca lub skutek czynu jest powiązany z terytorium RP.",
+                "Czyn ten jest jedynie wykroczeniem."
+            ],
+            correct: 2,
+            explanation: "Zgodnie z zasadą terytorialności (art. 5 i 6 § 2 KK) polską ustawę karną stosuje się, gdy sprawca działał na terytorium RP lub gdy na terytorium RP nastąpił skutek czynu zabronionego."
+        },
+        {
+            id: 39,
+            q: "39. Wykorzystanie systemu IT jako narzędzia przestępstwa oznacza:",
+            options: [
+                "Brak jakiejkolwiek odpowiedzialności karnej użytkownika.",
+                "Że za czyn odpowiada jedynie administrator serwera.",
+                "Użycie komputera lub sieci do realizacji znamion czynu zabronionego.",
+                "Że czyn taki jest zawsze legalny, o ile nie złamano hasła."
+            ],
+            correct: 2,
+            explanation: "Komputer lub sieć pełni rolę narzędzia (modus operandi), gdy służy do dokonania przestępstwa, np. oszustwa na portalu aukcyjnym, zniesławienia czy rozsyłania złośliwego kodu."
+        },
+        {
+            id: 40,
+            q: "40. Podstawowa zasada pracy z dowodem cyfrowym to:",
+            options: [
+                "Swobodne kopiowanie danych na dowolne nośniki.",
+                "Zabezpieczenie go przed jakąkolwiek modyfikacją lub usunięciem.",
+                "Natychmiastowe upublicznienie dowodu w mediach.",
+                "Obowiązkowa anonimizacja danych przed sądem."
+            ],
+            correct: 1,
+            explanation: "Dane cyfrowe są niezwykle podatne na zmianę – podstawową zasadą informatyki śledczej jest nienaruszalność pierwotnego nośnika i praca wyłącznie na jego zweryfikowanej kopii."
+        },
+        {
+            id: 41,
+            q: "41. Cyberprzestępczość odróżnia się od tradycyjnej głównie:",
+            options: [
+                "Całkowitym brakiem ofiar po stronie społeczeństwa.",
+                "Brakiem jakiejkolwiek karalności w Kodeksie karnym.",
+                "Jawnością wszystkich podejmowanych działań.",
+                "Specyficznym sposobem działania sprawcy (modus operandi)."
+            ],
+            correct: 3,
+            explanation: "Wiele cyberprzestępstw (np. oszustwo, groźba, kradzież) ma swoje odpowiedniki w świecie fizycznym, ale wyróżnia je cyfrowe środowisko i technologiczny sposób działania sprawcy."
+        },
+        {
+            id: 42,
+            q: "42. W procesie wykrywczym w sprawach cyber kluczowe jest:",
+            options: [
+                "Fizyczne odnalezienie serwera jako jedyny cel.",
+                "Kierowanie się wyłącznie regulaminem dostawcy.",
+                "Prawidłowe zachowanie i zabezpieczenie śladów cyfrowych.",
+                "Uzyskanie zgody administratora na wszczęcie śledztwa."
+            ],
+            correct: 2,
+            explanation: "Ślady cyfrowe często mają charakter ulotny (są nadpisywane lub usuwane po krótkim czasie), dlatego ich szybkie i poprawne zabezpieczenie decyduje o powodzeniu śledztwa."
+        },
+        {
+            id: 43,
+            q: "43. Przedmiotem cyberprzestępstwa mogą być:",
+            options: [
+                "Wyłącznie środki pieniężne na kontach.",
+                "Zarówno mienie, jak i dobra osobiste pokrzywdzonych.",
+                "Tylko i wyłącznie dane zapisane w bazach SQL.",
+                "Wyłącznie systemy należące do instytucji państwowych."
+            ],
+            correct: 1,
+            explanation: "Cyberprzestępstwa godzą w szerokie spektrum dóbr prawnych: od środków finansowych i danych firmowych po cześć, prywatność, wizerunek i wolność osobistą."
+        },
+        {
+            id: 44,
+            q: "44. Skuteczna walka z cyberprzestępczością wymaga od funkcjonariuszy:",
+            options: [
+                "Posiadania jedynie najnowszego sprzętu IT.",
+                "Skupienia się wyłącznie na działaniach prewencyjnych.",
+                "Pełnej kontroli nad treściami w Internecie.",
+                "Specjalistycznej wiedzy z zakresu technologii i prawa."
+            ],
+            correct: 3,
+            explanation: "Zwalczanie cyberprzestępczości wymaga łączenia kompetencji technicznych (informatyka śledcza, sieci) ze znajomością procedury karnej i prawa nowych technologii."
+        },
+        {
+            id: 45,
+            q: "45. Ściganie przestępstw dokonanych online odbywa się:",
+            options: [
+                "Wyłącznie na wyraźny wniosek administratora portalu.",
+                "Zgodnie z przepisami i procedurami Kodeksu karnego.",
+                "Jedynie w drodze postępowania administracyjnego.",
+                "Tylko przez administratorów danych sieci."
+            ],
+            correct: 1,
+            explanation: "Do ścigania przestępstw popełnionych w sieci stosuje się przepisy Kodeksu karnego oraz Kodeksu postępowania karnego (m.in. w zakresie przeszukania i zatrzymania rzeczy/danych)."
+        },
+        {
+            id: 46,
+            q: "46. Atak typu DDoS ma na celu:",
+            options: [
+                "Kradzież haseł administratora.",
+                "Uniemożliwienie poprawnego działania serwisu poprzez jego przeciążenie.",
+                "Szyfrowanie danych dla okupu (ransomware).",
+                "Podsłuchiwanie transmisji danych w sieci."
+            ],
+            correct: 1,
+            explanation: "DDoS (Distributed Denial of Service) to rozproszony atak polegający na zasypaniu serwera ogromną liczbą zapytań z wielu urządzeń jednocześnie, co prowadzi do zablokowania usługi."
+        },
+        {
+            id: 47,
+            q: "47. Gdzie szukać definicji \"systemu informacyjnego\" w polskim prawie?",
+            options: [
+                "W Kodeksie cywilnym.",
+                "W ustawie o krajowym systemie cyberbezpieczeństwa (KSC).",
+                "W regulaminie świadczenia usług drogą elektroniczną.",
+                "W konstytucji RP."
+            ],
+            correct: 1,
+            explanation: "Słowniczek ustawowy w art. 2 ustawy o krajowym systemie cyberbezpieczeństwa zawiera legalną definicję pojęcia systemu informacyjnego."
+        },
+        {
+            id: 48,
+            q: "48. Który z czynów jest przestępstwem przeciwko integralności danych?",
+            options: [
+                "Przesłanie spamu reklamowego.",
+                "Nieuprawnione usunięcie lub zmiana zapisu danych cyfrowych.",
+                "Utrata hasła do konta e-mail.",
+                "Przypadkowe usunięcie pliku z dysku."
+            ],
+            correct: 1,
+            explanation: "Art. 268 oraz art. 268a KK penalizują bezprawne niszczenie, uszkadzanie, usuwanie lub zmianę zapisu istotnych informacji oraz danych informatycznych."
+        },
+        {
+            id: 49,
+            q: "49. Zabezpieczenie \"ulotne\" danych (Live Data Forensics) polega na:",
+            options: [
+                "Wyłączeniu komputera z gniazdka zasilania.",
+                "Pobraniu zawartości pamięci RAM przed wyłączeniem urządzenia.",
+                "Skopiowaniu plików na pendrive bez sum kontrolnych.",
+                "Wykonaniu zdjęcia monitora telefonem."
+            ],
+            correct: 1,
+            explanation: "Pamięć operacyjna RAM przechowuje kluczowe dane ulotne (aktywne połączenia sieciowe, uruchomione procesy, klucze szyfrujące), które bezpowrotnie znikają po odcięciu zasilania."
+        },
+        {
+            id: 50,
+            q: "50. Współpraca Policji z podmiotami KSC ma na celu:",
+            options: [
+                "Karanie użytkowników za słabe hasła.",
+                "Sprzedaż usług bezpieczeństwa firmom.",
+                "Zastąpienie prokuratury w procesie karnym.",
+                "Szybszą wymianę informacji o incydentach i zagrożeniach."
+            ],
+            correct: 3,
+            explanation: "Sprawna koordynacja i wymiana informacji pomiędzy Policją a podmiotami Krajowego Systemu Cyberbezpieczeństwa pozwala szybciej reagować na incydenty krytyczne i zapobiegać eskalacji zagrożeń."
+        }
+    ];
+
+    // Stan aplikacji
+    const state = {
+        mode: 'learn',         // 'learn' | 'exam'
+        order: 'original',     // 'original' | 'random'
+        autoNext: false,
+        questions: [],         // Aktualna lista pytań w sesji
+        currentIndex: 0,
+        answers: {},           // { questionId: selectedOptionIndex }
+        timerInterval: null,
+        secondsElapsed: 0,
+        examDurationSec: 45 * 60, // 45 minut dla trybu egzaminu
+        autoNextTimeout: null
+    };
+
+    // Elementy DOM
+    const views = {
+        start: document.getElementById('view-start'),
+        quiz: document.getElementById('view-quiz'),
+        summary: document.getElementById('view-summary')
+    };
+
+    const el = {
+        btnHome: document.getElementById('btn-home'),
+        btnTheme: document.getElementById('btn-theme'),
+        iconSun: document.getElementById('icon-sun'),
+        iconMoon: document.getElementById('icon-moon'),
+        btnStartQuiz: document.getElementById('btn-start-quiz'),
+        chkAutoNext: document.getElementById('chk-auto-next'),
+        progressLabel: document.getElementById('progress-label'),
+        answeredLabel: document.getElementById('answered-label'),
+        progressFill: document.getElementById('progress-fill'),
+        timerDisplay: document.getElementById('timer-display'),
+        timerText: document.getElementById('timer-text'),
+        btnFinishEarly: document.getElementById('btn-finish-early'),
+        qBadge: document.getElementById('q-badge'),
+        qOrigNum: document.getElementById('q-orig-num'),
+        questionText: document.getElementById('question-text'),
+        optionsList: document.getElementById('options-list'),
+        explanationBox: document.getElementById('explanation-box'),
+        explanationTitle: document.getElementById('explanation-title'),
+        explanationText: document.getElementById('explanation-text'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnSkip: document.getElementById('btn-skip'),
+        btnNext: document.getElementById('btn-next'),
+        navGrid: document.getElementById('nav-grid'),
+        navLegend: document.getElementById('nav-legend'),
+        scoreMini: document.getElementById('score-mini'),
+        confirmModal: document.getElementById('confirm-modal'),
+        modalBodyText: document.getElementById('modal-body-text'),
+        btnModalCancel: document.getElementById('btn-modal-cancel'),
+        btnModalConfirm: document.getElementById('btn-modal-confirm')
+    };
+
+    // Inicjalizacja motywu
+    function initTheme() {
+        const saved = localStorage.getItem('osp_quiz_theme');
+        if (saved === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            el.iconSun.classList.remove('hidden');
+            el.iconMoon.classList.add('hidden');
+        }
+    }
+
+    el.btnTheme.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('osp_quiz_theme', 'dark');
+            el.iconSun.classList.add('hidden');
+            el.iconMoon.classList.remove('hidden');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('osp_quiz_theme', 'light');
+            el.iconSun.classList.remove('hidden');
+            el.iconMoon.classList.add('hidden');
+        }
+    });
+
+    // Obsługa kart wyboru na ekranie startowym
+    document.querySelectorAll('input[name="quizMode"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            state.mode = e.target.value;
+            document.getElementById('card-mode-learn').classList.toggle('active', state.mode === 'learn');
+            document.getElementById('card-mode-exam').classList.toggle('active', state.mode === 'exam');
+        });
+    });
+
+    document.querySelectorAll('input[name="quizOrder"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            state.order = e.target.value;
+            document.getElementById('card-order-orig').classList.toggle('active', state.order === 'original');
+            document.getElementById('card-order-rand').classList.toggle('active', state.order === 'random');
+        });
+    });
+
+    function showView(viewName) {
+        Object.keys(views).forEach(k => views[k].classList.add('hidden'));
+        views[viewName].classList.remove('hidden');
+        el.btnHome.classList.toggle('hidden', viewName === 'start');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Tasowanie tablicy (Fisher-Yates)
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    // Start quizu
+    function startQuiz(customQuestions = null) {
+        clearInterval(state.timerInterval);
+        clearTimeout(state.autoNextTimeout);
+
+        state.autoNext = el.chkAutoNext.checked;
+        state.answers = {};
+        state.currentIndex = 0;
+        state.secondsElapsed = 0;
+
+        if (customQuestions) {
+            state.questions = customQuestions;
+        } else {
+            state.questions = state.order === 'random'
+                ? shuffleArray(QUESTIONS_DB)
+                : [...QUESTIONS_DB];
+        }
+
+        // Legenda siatki nawigacji w zależności od trybu
+        if (state.mode === 'exam') {
+            el.navLegend.innerHTML = `
+                <div class="legend-item"><span class="legend-dot" style="background: var(--accent-cyan);"></span> Zaznaczone</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--bg-secondary); border: 1px solid var(--border-color);"></span> Puste</div>
+            `;
+            el.scoreMini.textContent = 'Tryb Egzaminu';
+        } else {
+            el.navLegend.innerHTML = `
+                <div class="legend-item"><span class="legend-dot" style="background: var(--accent-emerald);"></span> Poprawna</div>
+                <div class="legend-item"><span class="legend-dot" style="background: var(--danger);"></span> Błędna</div>
+                <div class="legend-item"><span class="legend-dot" style="border: 2px solid var(--accent-cyan);"></span> Bieżące</div>
+            `;
+        }
+
+        buildNavGrid();
+        renderQuestion();
+        startTimer();
+        showView('quiz');
+    }
+
+    // Zegar
+    function startTimer() {
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+            state.secondsElapsed++;
+            if (state.mode === 'exam' && state.secondsElapsed >= state.examDurationSec) {
+                clearInterval(state.timerInterval);
+                finishQuiz();
+                return;
+            }
+            updateTimerUI();
+        }, 1000);
+    }
+
+    function updateTimerUI() {
+        let displaySec = state.mode === 'exam'
+            ? Math.max(0, state.examDurationSec - state.secondsElapsed)
+            : state.secondsElapsed;
+
+        const mins = String(Math.floor(displaySec / 60)).padStart(2, '0');
+        const secs = String(displaySec % 60).padStart(2, '0');
+        el.timerText.textContent = `${mins}:${secs}`;
+
+        if (state.mode === 'exam' && displaySec <= 180) {
+            el.timerDisplay.classList.add('warning');
+        } else {
+            el.timerDisplay.classList.remove('warning');
+        }
+    }
+
+    // Budowanie siatki 1-50
+    function buildNavGrid() {
+        el.navGrid.innerHTML = '';
+        state.questions.forEach((q, idx) => {
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'nav-cell';
+            cell.textContent = idx + 1;
+            cell.title = `Przejdź do pytania ${idx + 1}`;
+            cell.addEventListener('click', () => {
+                clearTimeout(state.autoNextTimeout);
+                state.currentIndex = idx;
+                renderQuestion();
+            });
+            el.navGrid.appendChild(cell);
+        });
+    }
+
+    function updateNavGrid() {
+        const cells = el.navGrid.children;
+        let correctCount = 0;
+
+        state.questions.forEach((q, idx) => {
+            const cell = cells[idx];
+            if (!cell) return;
+            cell.className = 'nav-cell';
+            if (idx === state.currentIndex) cell.classList.add('current');
+
+            const userAns = state.answers[q.id];
+            if (userAns !== undefined) {
+                if (state.mode === 'learn') {
+                    if (userAns === q.correct) {
+                        cell.classList.add('answered-correct');
+                        correctCount++;
+                    } else {
+                        cell.classList.add('answered-wrong');
+                    }
+                } else {
+                    cell.classList.add('answered-neutral');
+                }
+            }
+        });
+
+        if (state.mode === 'learn') {
+            el.scoreMini.textContent = `${correctCount} / ${state.questions.length} pkt`;
+        }
+    }
+
+    // Renderowanie bieżącego pytania
+    function renderQuestion() {
+        const total = state.questions.length;
+        const q = state.questions[state.currentIndex];
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const answeredTotal = Object.keys(state.answers).length;
+
+        // Nagłówki i pasek postępu
+        el.progressLabel.textContent = `Pytanie ${state.currentIndex + 1} z ${total}`;
+        el.answeredLabel.textContent = `Udzielono odpowiedzi: ${answeredTotal} / ${total}`;
+        el.progressFill.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+        el.qBadge.textContent = `Pytanie ${state.currentIndex + 1} / ${total}`;
+        el.qOrigNum.textContent = `Nr ze slajdu: #${q.id}`;
+
+        // Usuwamy prefiks numeru z treści pytania, jeśli wyświetlamy własny licznik w trybie losowym, lub zostawiamy dla czytelności
+        const cleanQuestionText = state.order === 'random'
+            ? q.q.replace(/^\d+\.\s*/, '')
+            : q.q;
+        el.questionText.textContent = cleanQuestionText;
+
+        // Renderowanie opcji A, B, C, D
+        const letters = ['A', 'B', 'C', 'D'];
+        el.optionsList.innerHTML = '';
+
+        q.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn';
+
+            if (isAnswered) {
+                if (state.mode === 'learn') {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        btn.classList.add('correct');
+                    } else if (idx === userAns) {
+                        btn.classList.add('wrong');
+                    }
+                } else {
+                    // Tryb egzaminu: pozwala zmienić odpowiedź przed zakończeniem
+                    if (idx === userAns) {
+                        btn.classList.add('selected-exam');
+                    }
+                }
+            }
+
+            btn.innerHTML = `
+                <span class="option-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+            `;
+
+            btn.addEventListener('click', () => handleSelectOption(idx));
+            el.optionsList.appendChild(btn);
+        });
+
+        // Wyjaśnienie (tylko w trybie nauki po udzieleniu odpowiedzi)
+        if (isAnswered && state.mode === 'learn') {
+            const isCorrect = userAns === q.correct;
+            el.explanationBox.classList.remove('hidden', 'is-wrong');
+            if (!isCorrect) el.explanationBox.classList.add('is-wrong');
+
+            el.explanationTitle.innerHTML = isCorrect
+                ? `<span style="color: var(--accent-emerald);">✓ Poprawna odpowiedź!</span>`
+                : `<span style="color: var(--danger);">✕ Błędna odpowiedź. Poprawna to: ${letters[q.correct]}</span>`;
+            el.explanationText.textContent = q.explanation;
+        } else {
+            el.explanationBox.classList.add('hidden');
+        }
+
+        // Przyciski nawigacji
+        el.btnPrev.disabled = state.currentIndex === 0;
+        if (state.currentIndex === total - 1) {
+            el.btnNext.textContent = 'Zakończ i podsumuj ✓';
+            el.btnSkip.classList.add('hidden');
+        } else {
+            el.btnNext.textContent = 'Następne →';
+            el.btnSkip.classList.remove('hidden');
+        }
+
+        updateNavGrid();
+    }
+
+    // Wybór odpowiedzi
+    function handleSelectOption(optionIdx) {
+        const q = state.questions[state.currentIndex];
+        state.answers[q.id] = optionIdx;
+        renderQuestion();
+
+        // Automatyczne przejście dalej
+        if (state.autoNext && state.currentIndex < state.questions.length - 1) {
+            const shouldAdvance = state.mode === 'exam' || optionIdx === q.correct;
+            if (shouldAdvance) {
+                clearTimeout(state.autoNextTimeout);
+                state.autoNextTimeout = setTimeout(() => {
+                    state.currentIndex++;
+                    renderQuestion();
+                }, 1350);
+            }
+        }
+    }
+
+    // Nawigacja przyciskami
+    el.btnPrev.addEventListener('click', () => {
+        clearTimeout(state.autoNextTimeout);
+        if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+        }
+    });
+
+    el.btnSkip.addEventListener('click', () => {
+        clearTimeout(state.autoNextTimeout);
+        if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+        }
+    });
+
+    el.btnNext.addEventListener('click', () => {
+        clearTimeout(state.autoNextTimeout);
+        if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+        } else {
+            openFinishModal();
+        }
+    });
+
+    el.btnFinishEarly.addEventListener('click', openFinishModal);
+
+    function openFinishModal() {
+        const total = state.questions.length;
+        const answered = Object.keys(state.answers).length;
+        const unanswered = total - answered;
+
+        el.modalBodyText.textContent = unanswered > 0
+            ? `Pozostało ${unanswered} pytań bez odpowiedzi (z ${total}). Czy na pewno chcesz zakończyć test teraz?`
+            : `Udzielono odpowiedzi na wszystkie ${total} pytań. Czy chcesz przejść do podsumowania wyników?`;
+
+        el.confirmModal.classList.remove('hidden');
+    }
+
+    el.btnModalCancel.addEventListener('click', () => {
+        el.confirmModal.classList.add('hidden');
+    });
+
+    el.btnModalConfirm.addEventListener('click', () => {
+        el.confirmModal.classList.add('hidden');
+        finishQuiz();
+    });
+
+    // Podsumowanie wyników
+    function finishQuiz() {
+        clearInterval(state.timerInterval);
+        clearTimeout(state.autoNextTimeout);
+
+        const total = state.questions.length;
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+        const toReview = [];
+
+        state.questions.forEach(q => {
+            const ans = state.answers[q.id];
+            if (ans === undefined) {
+                skipped++;
+                toReview.push({ q, userAns: null });
+            } else if (ans === q.correct) {
+                correct++;
+            } else {
+                wrong++;
+                toReview.push({ q, userAns: ans });
+            }
+        });
+
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById('score-circle').style.setProperty('--pct', `${pct}%`);
+        document.getElementById('summary-percent').textContent = `${pct}%`;
+        document.getElementById('summary-points').textContent = `${correct} / ${total} pkt`;
+
+        document.getElementById('stat-correct').textContent = correct;
+        document.getElementById('stat-wrong').textContent = wrong;
+        document.getElementById('stat-skipped').textContent = skipped;
+
+        const mins = Math.floor(state.secondsElapsed / 60);
+        const secs = state.secondsElapsed % 60;
+        document.getElementById('summary-subtitle').textContent =
+            `Czas rozwiązywania: ${mins} min ${secs} s • Tryb: ${state.mode === 'learn' ? 'Nauka' : 'Egzamin'}`;
+
+        const verdictEl = document.getElementById('summary-verdict');
+        if (pct >= 80) {
+            verdictEl.textContent = 'Znakomity wynik! Pełna gotowość.';
+        } else if (pct >= 50) {
+            verdictEl.textContent = 'Dobry wynik! Warto powtórzyć kilka zagadnień.';
+        } else {
+            verdictEl.textContent = 'Wymagana powtórka materiału ze slajdów.';
+        }
+
+        // Przycisk powtórki błędnych
+        const btnRetryWrong = document.getElementById('btn-retry-wrong');
+        if (toReview.length > 0) {
+            btnRetryWrong.classList.remove('hidden');
+            btnRetryWrong.textContent = `Powtórz tylko błędne / pominięte (${toReview.length})`;
+            btnRetryWrong.onclick = () => {
+                startQuiz(toReview.map(item => item.q));
+            };
+        } else {
+            btnRetryWrong.classList.add('hidden');
+        }
+
+        // Lista do powtórki
+        const reviewList = document.getElementById('review-list');
+        const reviewCountBadge = document.getElementById('review-count-badge');
+        reviewList.innerHTML = '';
+
+        if (toReview.length === 0) {
+            reviewCountBadge.textContent = '0 błędów';
+            reviewList.innerHTML = `
+                <div style="text-align: center; padding: 2rem; color: var(--accent-emerald); font-weight: 700;">
+                    Gratulacje! Odpowiedziałeś bezbłędnie na wszystkie pytania!
+                </div>
+            `;
+        } else {
+            reviewCountBadge.textContent = `Liczba pytań do powtórki: ${toReview.length}`;
+            const letters = ['A', 'B', 'C', 'D'];
+            toReview.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'review-item';
+                const userText = item.userAns === null
+                    ? 'Pominięto pytanie (brak odpowiedzi)'
+                    : `${letters[item.userAns]}. ${item.q.options[item.userAns]}`;
+
+                div.innerHTML = `
+                    <div class="review-q">${item.q.q}</div>
+                    <div class="review-ans">
+                        <div class="tag-wrong">Twoja odpowiedź: ${userText}</div>
+                        <div class="tag-correct">Poprawna odpowiedź: ${letters[item.q.correct]}. ${item.q.options[item.q.correct]}</div>
+                        <div style="color: var(--text-secondary); margin-top: 0.35rem; font-size: 0.84rem;">
+                            ${item.q.explanation}
+                        </div>
+                    </div>
+                `;
+                reviewList.appendChild(div);
+            });
+        }
+
+        showView('summary');
+    }
+
+    // Zdarzenia nawigacji globalnej
+    el.btnStartQuiz.addEventListener('click', () => startQuiz());
+    document.getElementById('btn-restart-all').addEventListener('click', () => startQuiz());
+    el.btnHome.addEventListener('click', () => {
+        clearInterval(state.timerInterval);
+        clearTimeout(state.autoNextTimeout);
+        showView('start');
+    });
+
+    // Obsługa klawiatury (1-4 / A-D oraz strzałki lewo/prawo)
+    document.addEventListener('keydown', (e) => {
+        if (views.quiz.classList.contains('hidden')) return;
+        if (!el.confirmModal.classList.contains('hidden')) return;
+
+        const key = e.key.toUpperCase();
+        if (['1', 'A'].includes(key)) handleSelectOption(0);
+        else if (['2', 'B'].includes(key)) handleSelectOption(1);
+        else if (['3', 'C'].includes(key)) handleSelectOption(2);
+        else if (['4', 'D'].includes(key)) handleSelectOption(3);
+        else if (e.key === 'ArrowRight') el.btnNext.click();
+        else if (e.key === 'ArrowLeft') el.btnPrev.click();
+    });
+
+    initTheme();
+</script>
+</body>
+</html>
+```
